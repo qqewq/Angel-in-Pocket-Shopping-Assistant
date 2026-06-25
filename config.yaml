@@ -1,0 +1,50 @@
+data:
+  user_history_path: "data/user_history.csv"
+
+gra:
+  hierarchy_levels: 3
+  prediction_horizon: 7
+  top_n: 5
+
+market:
+  platforms:
+    - "fakestoreapi"
+    - "serviceapi"
+  max_items: 20
+  price_weight: 0.7
+
+swarm:
+  num_particles: 30
+  max_iterations: 50
+  inertia: 0.5
+  cognitive: 1.5
+  social: 1.5
+
+subscription:
+  plans:
+    free:
+      name: "Free"
+      price: 0
+      currency: "USD"
+      features: ["basic_search", "3_recommendations"]
+    pro:
+      name: "Pro"
+      price: 9.99
+      currency: "USD"
+      features: ["advanced_search", "unlimited_recommendations", "price_optimization"]
+    enterprise:
+      name: "Enterprise"
+      price: 49.99
+      currency: "USD"
+      features: ["all", "priority_support", "custom_models"]
+
+payment:
+  stripe:
+    secret_key: "sk_test_..."
+    publishable_key: "pk_test_..."
+  paypal:
+    client_id: "test_client_id"
+    client_secret: "test_secret"
+  crypto:
+    enabled: true
+    currencies: ["BTC", "ETH"]
