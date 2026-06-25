@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Angel-in-Pocket Shopping Assistant},
+  pdfauthor={qqewq}
+}
+
+\title{Angel-in-Pocket Shopping Assistant\\\large Bilingual Technical Paper}
+\author{qqewq}
+\date{\today}
+
+\begin{document}
+\selectlanguage{russian}
+\maketitle
+
+\begin{abstract}
+\textbf{RU.} В этой работе представлен персональный ассистент покупок \textit{Angel-in-Pocket Shopping Assistant}, сочетающий модульную архитектуру, персонализацию, поиск товаров и услуг, а также демонстрационную систему подписок и платежей. Проект ориентирован на практическую демонстрацию того, как можно объединить пользовательские предпочтения, ценовую оптимизацию и безопасную имитацию платёжных сценариев в одном приложении.
+
+\textbf{EN.} This paper presents \textit{Angel-in-Pocket Shopping Assistant}, a personal shopping assistant that combines a modular architecture, personalization, product and service search, and a demo subscription/payment system. The project demonstrates how user preferences, price optimization, and safe payment simulation can be integrated into a single application.
+\end{abstract}
+
+\section*{Keywords / Ключевые слова}
+\textbf{RU:} shopping assistant, personalization, subscriptions, payment simulation, recommendation systems, price optimization.\\
+\textbf{EN:} shopping assistant, personalization, subscriptions, payment simulation, recommendation systems, price optimization.
+
+\section{Introduction / Введение}
+
+\textbf{RU.} Современные покупатели сталкиваются с большим количеством товаров, сервисов и рекламных предложений. В таких условиях полезен ассистент, который умеет учитывать предпочтения пользователя, фильтровать предложения по цене и категориям, а также поддерживать разные сценарии монетизации через подписки.
+
+\textbf{EN.} Modern shoppers are exposed to a large number of products, services, and promotional offers. In this environment, an assistant that can model user preferences, filter offers by price and category, and support subscription-based monetization is useful.
+
+\textbf{RU.} Данный проект реализует демонстрационный прототип такого ассистента. Он сочетает модульную структуру, конфигурационное управление и расширяемую систему поиска, что делает его удобной основой для дальнейшего развития.
+
+\textbf{EN.} This project implements a demo prototype of such an assistant. It combines a modular structure, configuration-driven behavior, and an extensible search layer, making it a convenient foundation for further development.
+
+\section{System Overview / Обзор системы}
+
+\textbf{RU.} Система построена вокруг основного класса ассистента, который объединяет сбор данных, построение состояния, прогнозирование, поиск товаров и услуг, управление пользователями и обработку подписок. Архитектура разделяет ответственность между независимыми модулями.
+
+\textbf{EN.} The system is centered around a main assistant class that combines data collection, state building, forecasting, product and service search, user management, and subscription handling. The architecture separates responsibilities into independent modules.
+
+\subsection{Main Modules / Основные модули}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{RU.} \texttt{data\_collector.py} — загрузка и подготовка пользовательских данных.\\
+        \textbf{EN.} \texttt{data\_collector.py} — loads and prepares user data.
+
+  \item \textbf{RU.} \texttt{gra\_integrator.py} — построение состояния и прогнозирование траекторий.\\
+        \textbf{EN.} \texttt{gra\_integrator.py} — builds state and forecasts trajectories.
+
+  \item \textbf{RU.} \texttt{market\_api.py} — поиск товаров и услуг с фильтрацией.\\
+        \textbf{EN.} \texttt{market\_api.py} — searches products and services with filtering.
+
+  \item \textbf{RU.} \texttt{price\_optimizer.py} — оптимизация ценовых предложений.\\
+        \textbf{EN.} \texttt{price\_optimizer.py} — optimizes offers by price.
+
+  \item \textbf{RU.} \texttt{user\_manager.py} — хранение профиля пользователя и предпочтений.\\
+        \textbf{EN.} \texttt{user\_manager.py} — stores user profiles and preferences.
+
+  \item \textbf{RU.} \texttt{subscription\_manager.py} — тарифы и доступ к функциям.\\
+        \textbf{EN.} \texttt{subscription\_manager.py} — manages plans and feature access.
+
+  \item \textbf{RU.} \texttt{payment\_processor.py} — обработка и симуляция платежей.\\
+        \textbf{EN.} \texttt{payment\_processor.py} — processes and simulates payments.
+\end{itemize}
+
+\section{Personalization / Персонализация}
+
+\textbf{RU.} Персонализация основана на объекте предпочтений пользователя, который хранит категории, бренды, ценовые границы и предпочтительные услуги. Эти параметры используются для фильтрации результатов поиска и для формирования более релевантных рекомендаций.
+
+\textbf{EN.} Personalization is based on a user preference object that stores categories, brands, price bounds, and preferred services. These parameters are used to filter search results and generate more relevant recommendations.
+
+\textbf{RU.} В демо-режиме система создаёт пользователя \texttt{demo\_user} при первом запуске, если профиль ещё не существует. Такой подход упрощает демонстрацию без необходимости в ручной настройке базы данных.
+
+\textbf{EN.} In demo mode, the system creates a \texttt{demo\_user} on first run if no profile exists. This makes the demonstration easier without requiring manual database setup.
+
+\section{Subscriptions and Payments / Подписки и платежи}
+
+\textbf{RU.} Проект поддерживает три тарифа: \textit{Free}, \textit{Pro} и \textit{Enterprise}. Каждый тариф задаёт набор доступных функций, что позволяет ограничивать или расширять рекомендации, поиск и оптимизацию.
+
+\textbf{EN.} The project supports three plans: \textit{Free}, \textit{Pro}, and \textit{Enterprise}. Each plan defines a set of available features, allowing the assistant to restrict or expand recommendations, search, and optimization.
+
+\textbf{RU.} Платёжный модуль поддерживает Stripe, PayPal и криптовалюты, но в демонстрационной конфигурации работает в безопасном режиме имитации. Это позволяет показывать полный пользовательский сценарий без реальных списаний средств.
+
+\textbf{EN.} The payment module supports Stripe, PayPal, and cryptocurrencies, but in the demo configuration it runs in a safe simulation mode. This allows the full user flow to be demonstrated without real charges.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.18\linewidth}p{0.28\linewidth}p{0.28\linewidth}}
+\toprule
+\textbf{Plan / Тариф} & \textbf{RU Features} & \textbf{EN Features} \\
+\midrule
+Free & Базовый поиск, 3 рекомендации & Basic search, 3 recommendations \\
+Pro & Расширенный поиск, безлимитные рекомендации, оптимизация цены & Advanced search, unlimited recommendations, price optimization \\
+Enterprise & Все функции, приоритетная поддержка, кастомные модели & All features, priority support, custom models \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Workflow / Сценарий работы}
+
+\textbf{RU.} Типичный сценарий начинается с загрузки конфигурации, инициализации модулей и проверки наличия пользователя. Затем система показывает доступные планы, предлагает апгрейд, запускает платёжный поток в демо-режиме и после этого формирует рекомендации на основе предпочтений и истории.
+
+\textbf{EN.} A typical run starts with loading the configuration, initializing modules, and checking whether the user exists. The system then shows available plans, offers an upgrade, runs a demo payment flow, and finally generates recommendations based on preferences and history.
+
+\textbf{RU.} Такой поток удобен для демонстрации, тестирования и дальнейшего перехода к реальным платёжным сервисам. Он также показывает, как подписка может влиять на количество и качество выдачи.
+
+\textbf{EN.} This flow is convenient for demonstration, testing, and later migration to real payment services. It also shows how subscription level can affect the quantity and quality of recommendations.
+
+\section{Implementation Notes / Примечания к реализации}
+
+\textbf{RU.} Для устойчивой работы проекта рекомендуется автоматически создавать каталог \texttt{data/}, если он отсутствует. Также полезно добавлять обработку ошибок для пустых файлов, недоступных API и отсутствующих SDK.
+
+\textbf{EN.} For reliable operation, it is recommended to automatically create the \texttt{data/} directory if it does not exist. It is also useful to add error handling for empty files, unavailable APIs, and missing SDKs.
+
+\textbf{RU.} При развитии проекта можно заменить демонстрационные генераторы реальными источниками данных и подключить настоящие платёжные сценарии в тестовой среде. Это позволит превратить прототип в полноценный сервис.
+
+\textbf{EN.} As the project evolves, the demo generators can be replaced with real data sources and actual payment flows in a test environment. This would turn the prototype into a production-ready service.
+
+\section{Conclusion / Заключение}
+
+\textbf{RU.} Angel-in-Pocket Shopping Assistant демонстрирует, как модульная архитектура, персонализация и подписочная модель могут быть объединены в одном приложении. Проект полезен как учебный прототип и как основа для более зрелой платформы рекомендаций и покупок.
+
+\textbf{EN.} Angel-in-Pocket Shopping Assistant demonstrates how modular architecture, personalization, and a subscription model can be combined in a single application. The project is useful both as an educational prototype and as a foundation for a more mature recommendation and shopping platform.
+
+\section*{Repository / Репозиторий}
+
+\textbf{GitHub:} \url{https://github.com/qqewq/Angel-in-Pocket-Shopping-Assistant}
+
+\end{document}
